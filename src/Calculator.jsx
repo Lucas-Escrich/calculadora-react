@@ -16,10 +16,9 @@ export default function Calculadora() {
   const [operacion, setOperacion] = useState(null); // operador pendiente
   const [overwrite, setOverwrite] = useState(true); // modo sobrescritura
 
-  // ---- Entrada de dígitos y punto ----
   function inputDigito(d) {
     if (overwrite) {
-      setDisplay(d === "." ? "0." : d);
+      setDisplay(d === "." ? "0.": d);
       setOverwrite(false);
     } else {
       if (d === "." && display.includes(".")) return; // evita dos puntos
@@ -107,7 +106,7 @@ export default function Calculadora() {
     return () => window.removeEventListener("keydown", teclado);
   }, [display, previo, operacion, overwrite]);
 
-  // ---- Click en botones ----
+  // ---- Click en botones--
   function clickTecla(k) {
     if (/\d/.test(k) || k === ".") return inputDigito(k);
     if (k === "C") return clearAll();
@@ -128,15 +127,14 @@ export default function Calculadora() {
             onClick={() => clickTecla(k)}
             aria-label={`tecla ${k}`}
           >
-            {k}
-          </button>
+  {k}
+            </button>
         ))}
+        </div>
       </div>
-    </div>
   );
 }
 
-// ---- Estilos por tipo de tecla (clases CSS) ----
 function claseTecla(k) {
   if (k === "=") return "key equal";
   if (["+","-","*","/"].includes(k)) return "key op";
